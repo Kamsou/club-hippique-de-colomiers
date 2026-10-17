@@ -86,7 +86,7 @@ onUnmounted(() => {
             ? 'bg-brand-500 text-white hover:bg-brand-600'
             : 'bg-white text-brand-600 hover:bg-brand-50'"
         >
-          Mon espace
+          Espace adhérent
           <UIcon name="i-ph-arrow-up-right-bold" class="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </a>
         <button

@@ -1,8 +1,6 @@
 <script setup>
-const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=Club+Hippique+de+Colomiers+Chemin+de+Saint+Jean+31770+Colomiers'
 
 const subject = useContactSubject()
-const status = useOpenStatus()
 
 const emptyForm = () => ({ prenom: '', nom: '', email: '', telephone: '', message: '' })
 const form = ref(emptyForm())
@@ -36,10 +34,9 @@ const envoyerMessage = async () => {
 }
 
 const infos = [
-  { key: 'phone', label: 'Téléphone', icon: 'i-ph-phone-duotone' },
+  { key: 'phone', label: 'Accueil', icon: 'i-ph-phone-duotone' },
   { key: 'address', label: 'Adresse', icon: 'i-ph-map-pin-duotone' },
-  { key: 'email', label: 'Email', icon: 'i-ph-envelope-simple-duotone', wide: true },
-  { key: 'hours', label: 'Horaires', icon: 'i-ph-clock-duotone', wide: true }
+  { key: 'hours', label: 'Horaires', icon: 'i-ph-clock-duotone' }
 ]
 
 const fieldClass = 'peer w-full rounded-2xl bg-white/5 px-4 pt-6 pb-2 text-white ring-1 ring-white/15 placeholder-transparent outline-none transition focus:bg-white/10 focus:ring-2 focus:ring-brand-400'
@@ -47,49 +44,48 @@ const labelClass = 'pointer-events-none absolute left-4 top-2 text-xs font-semib
 </script>
 
 <template>
-  <section id="contact" class="relative bg-ink-950 text-white px-5 md:px-10 pt-20 md:pt-24 pb-24 md:pb-32 rounded-t-[2.5rem] md:rounded-t-[4rem] -mt-10 z-10">
-    <div class="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-16">
+  <section id="contact" class="relative bg-ink-950 text-white px-5 md:px-10 pt-16 md:pt-28 pb-20 md:pb-36 rounded-t-[2.5rem] md:rounded-t-[4rem] -mt-10 z-10">
+    <div class="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-16">
       <!-- Titre et infos pratiques -->
       <div class="flex min-w-0 flex-col">
         <h2 v-reveal="80" class="font-display text-3xl md:text-5xl tracking-[-0.03em] leading-[1.02]">
           On se retrouve au <span class="text-brand-300">manège</span>&nbsp;?
         </h2>
 
-        <div v-reveal="100" class="mt-8 grid grid-cols-2 gap-x-6 gap-y-5">
-          <div v-for="info in infos" :key="info.label" :class="{ 'col-span-2': info.wide }">
+        <div v-reveal="100" class="mt-6 md:mt-8 flex flex-col gap-6 md:gap-7">
+          <div v-for="info in infos" :key="info.label">
             <div class="flex items-center gap-2 text-sm font-semibold text-white/50 mb-2">
               <UIcon :name="info.icon" class="size-5 text-brand-300" />
               {{ info.label }}
             </div>
+            <!-- Les deux numéros côte à côte pour laisser la place au plan -->
             <template v-if="info.key === 'phone'">
-              <a href="tel:0684809703" class="block py-0.5 font-display text-2xl tracking-tight hover:text-brand-300 transition-colors">06 84 80 97 03</a>
-              <a href="tel:0695266805" class="block py-0.5 font-display text-2xl tracking-tight hover:text-brand-300 transition-colors">06 95 26 68 05</a>
-            </template>
-            <a v-else-if="info.key === 'email'" href="mailto:clubhippiquecolomiers@gmail.com" class="inline-block py-1 text-lg font-medium hover:text-brand-300 transition-colors">
-              clubhippiquecolomiers@gmail.com
-            </a>
-            <template v-else-if="info.key === 'address'">
-              <p class="text-white/85 leading-relaxed">Chemin de Saint Jean<br>31770 Colomiers</p>
-              <a :href="MAPS_URL" target="_blank" rel="noopener noreferrer" class="group mt-1 py-2 -mb-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-300 hover:text-white">
-                Itinéraire
-                <UIcon name="i-ph-arrow-up-right-bold" class="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <div class="flex flex-wrap gap-x-8">
+                <a href="tel:0684809703" class="py-0.5 font-display text-2xl tracking-tight hover:text-brand-300 transition-colors">06 84 80 97 03</a>
+                <a href="tel:0695266805" class="py-0.5 font-display text-2xl tracking-tight hover:text-brand-300 transition-colors">06 95 26 68 05</a>
+              </div>
+              <a href="mailto:clubhippiquecolomiers@gmail.com" class="mt-1 inline-block py-1 text-white/85 hover:text-brand-300 transition-colors">
+                clubhippiquecolomiers@gmail.com
               </a>
             </template>
-            <template v-else-if="info.key === 'hours'">
-              <p class="text-white/85 leading-relaxed">Du lundi au samedi, 9h à 19h · Fermé le dimanche</p>
-              <ClientOnly>
-                <p v-if="status" class="mt-1 inline-flex items-center gap-2 text-sm font-semibold" :class="status.open ? 'text-emerald-400' : 'text-white/60'">
-                  <span class="size-2 rounded-full" :class="status.open ? 'bg-emerald-400' : 'bg-white/40'" />
-                  {{ status.label }}
-                </p>
-              </ClientOnly>
-            </template>
+            <div v-else-if="info.key === 'address'" class="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
+              <div class="shrink-0">
+                <p class="text-white/85 leading-relaxed">Chemin de Saint Jean<br>31770 Colomiers</p>
+                <a :href="MAPS_URL" target="_blank" rel="noopener noreferrer" class="group mt-1 py-2 -mb-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-300 hover:text-white">
+                  Itinéraire
+                  <UIcon name="i-ph-arrow-up-right-bold" class="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </div>
+              <!-- Largeur fixe : le plan s'affiche à sa taille réelle, textes lisibles -->
+              <ClubMap :href="MAPS_URL" class="hidden sm:block w-[300px] shrink-0" />
+            </div>
+            <OpeningHours v-else-if="info.key === 'hours'" />
           </div>
         </div>
       </div>
 
       <!-- Formulaire -->
-      <div v-reveal="200" class="min-w-0 rounded-[2rem] bg-white/[0.04] ring-1 ring-white/10 p-6 md:p-7 self-start">
+      <div v-reveal="200" class="min-w-0 rounded-[2rem] bg-white/[0.04] ring-1 ring-white/10 p-5 md:p-7 self-start">
         <ClientOnly>
           <Transition
             mode="out-in"

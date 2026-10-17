@@ -52,7 +52,7 @@ const jsonLd = {
         addressCountry: 'FR'
       },
       geo: { '@type': 'GeoCoordinates', latitude: 43.6125, longitude: 1.3372 },
-      hasMap: 'https://www.google.com/maps/search/?api=1&query=Club+Hippique+de+Colomiers+Chemin+de+Saint+Jean+31770+Colomiers',
+      hasMap: MAPS_URL,
       telephone: '+33684809703',
       email: 'clubhippiquecolomiers@gmail.com',
       contactPoint: [

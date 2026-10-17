@@ -9,17 +9,12 @@ const selectTab = async (key) => {
   const panel = document.getElementById(`panel-${key}`).getBoundingClientRect()
   if (panel.bottom > window.innerHeight) scrollToTarifTabs()
 }
-
-const notes = [
-  { icon: 'i-ph-gift-duotone', text: '20 % de réduction famille sur la cotisation' },
-  { icon: 'i-ph-info-duotone', text: 'Prix hors cotisation annuelle et licence FFE' }
-]
 </script>
 
 <template>
-  <section class="bg-sand-100 px-5 md:px-10 py-20 md:py-24">
+  <section class="bg-sand-100 px-5 md:px-10 py-20 md:py-28">
     <div class="mx-auto max-w-6xl">
-      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8 md:mb-12">
         <div>
           <h2 v-reveal="80" class="font-display text-4xl md:text-5xl tracking-[-0.03em] leading-[1.02] text-ink-900">
             Tarifs <span class="text-brand-500">{{ TARIF_SEASON }}</span>
@@ -68,23 +63,22 @@ const notes = [
           :id="`panel-${section.key}`"
           role="tabpanel"
           :aria-labelledby="`tab-${section.key}`"
-          class="-mx-5 px-5 -my-2 py-2 flex snap-x snap-mandatory overflow-x-auto overflow-y-hidden md:my-0 md:py-0 scroll-px-5 [scrollbar-width:none] gap-3 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:overflow-visible md:gap-4"
+          class="-mx-5 px-5 -my-2 py-2 flex snap-x snap-mandatory overflow-x-auto overflow-y-hidden md:my-0 md:py-0 scroll-px-5 [scrollbar-width:none] gap-3 md:mx-0 md:px-0 md:grid md:grid-cols-2 md:overflow-visible md:gap-5"
           :class="section.tarifs.length > 2 ? 'lg:grid-cols-4' : ''"
         >
           <article
             v-for="tarif in section.tarifs"
             :key="tarif.title"
-            class="group relative flex w-[85%] shrink-0 snap-start flex-col rounded-[1.75rem] bg-white p-6 md:w-auto ring-1 ring-ink-900/5 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(6,20,27,0.35)]"
+            class="group relative flex w-[85%] shrink-0 snap-start flex-col rounded-[1.75rem] bg-white p-6 md:p-7 md:w-auto ring-1 ring-ink-900/5 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(6,20,27,0.35)]"
           >
-            <div class="flex items-start justify-between gap-3">
-              <span class="size-11 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center transition-all duration-500 group-hover:bg-brand-500 group-hover:text-white group-hover:-rotate-6">
-                <UIcon :name="tarif.icon" class="size-6" />
-              </span>
+            <!-- Hauteur réservée pour l'étiquette, seulement si une carte de l'onglet en a une :
+                 les titres restent alignés d'une carte à l'autre -->
+            <div v-if="section.tarifs.some((t) => t.tag)" class="mb-4 flex h-6 items-start">
               <span v-if="tarif.tag" class="rounded-full bg-prairie-100 text-prairie-600 px-3 py-1 text-xs font-semibold">
                 {{ tarif.tag }}
               </span>
             </div>
-            <h3 class="mt-4 font-display text-2xl tracking-[-0.02em] leading-none text-ink-900">{{ tarif.title }}</h3>
+            <h3 class="font-display text-2xl tracking-[-0.02em] leading-none text-ink-900">{{ tarif.title }}</h3>
 
             <dl class="mt-4 flex-1">
               <div
@@ -104,22 +98,22 @@ const notes = [
               </div>
             </dl>
 
-            <p v-if="tarif.note" class="mt-3 flex items-start gap-2 text-sm font-medium text-prairie-600">
-              <UIcon name="i-ph-star-four-fill" class="size-3.5 mt-0.5 shrink-0" />
-              {{ tarif.note }}
-            </p>
+            <p v-if="tarif.note" class="mt-4 text-sm text-ink-900/60">{{ tarif.note }}</p>
           </article>
         </div>
       </Transition>
 
-      <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-3">
-        <li v-for="note in notes" :key="note.text" class="flex items-center gap-2.5 text-sm font-medium text-ink-900/75">
-          <span class="size-8 rounded-full bg-white text-brand-500 flex items-center justify-center">
-            <UIcon :name="note.icon" class="size-5" />
-          </span>
-          {{ note.text }}
-        </li>
-      </ul>
+      <p class="mt-8 flex flex-wrap items-center gap-x-2.5 text-sm text-ink-900/65">
+        Prix hors cotisation annuelle et licence FFE
+        <button
+          v-if="activeKey !== 'adhesion'"
+          type="button"
+          class="font-semibold text-brand-600 underline underline-offset-4 decoration-brand-600/30 hover:decoration-brand-600 cursor-pointer"
+          @click="selectTab('adhesion')"
+        >
+          Voir l'adhésion
+        </button>
+      </p>
     </div>
   </section>
 </template>

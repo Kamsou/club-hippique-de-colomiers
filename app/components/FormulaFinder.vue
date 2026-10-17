@@ -74,7 +74,7 @@ const current = computed(() => profiles.find((p) => p.key === selected.value))
 </script>
 
 <template>
-  <section id="formule" class="relative bg-ink-950 text-white px-5 md:px-10 py-20 md:py-24 overflow-hidden">
+  <section id="formule" class="relative bg-ink-950 text-white px-5 md:px-10 py-16 md:py-28 overflow-hidden">
     <!-- Halos décoratifs -->
     <div class="pointer-events-none absolute -top-40 -right-40 size-[36rem] rounded-full bg-brand-500/30 blur-[120px]" aria-hidden="true" />
     <div class="pointer-events-none absolute -bottom-40 -left-40 size-[30rem] rounded-full bg-prairie-400/15 blur-[120px]" aria-hidden="true" />
@@ -83,8 +83,11 @@ const current = computed(() => profiles.find((p) => p.key === selected.value))
       <h2 v-reveal="80" class="font-display text-4xl md:text-5xl tracking-[-0.03em] leading-[1.02]">
         Quelle formule pour <span class="text-brand-300">vous</span>&nbsp;?
       </h2>
+      <p v-reveal="100" class="mt-4 max-w-xl text-white/70">
+        Choisissez votre situation, on vous indique la formule adaptée et son prix.
+      </p>
 
-      <div class="mt-10 grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-12 items-start">
+      <div class="mt-8 md:mt-12 grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-16 items-start">
         <!-- Choix du profil -->
         <div v-reveal="120" class="flex flex-col gap-2" role="radiogroup" aria-label="Votre profil">
           <button
@@ -93,17 +96,17 @@ const current = computed(() => profiles.find((p) => p.key === selected.value))
             type="button"
             role="radio"
             :aria-checked="selected === p.key"
-            class="group flex items-center gap-4 rounded-2xl p-2.5 pr-5 text-left text-base md:text-lg font-medium transition-all duration-300 cursor-pointer"
+            class="group flex items-center gap-3 md:gap-4 rounded-2xl p-2 pr-4 md:p-2.5 md:pr-5 text-left text-[15px] md:text-lg font-medium transition-all duration-300 cursor-pointer"
             :class="selected === p.key
               ? 'bg-white text-ink-950'
               : 'bg-white/5 text-white/80 ring-1 ring-white/10 hover:bg-white/10 hover:text-white'"
             @click="select(p.key)"
           >
             <span
-              class="size-11 shrink-0 rounded-xl flex items-center justify-center transition-all duration-500 group-hover:-rotate-6"
+              class="size-9 md:size-11 shrink-0 rounded-xl flex items-center justify-center transition-all duration-500 group-hover:-rotate-6"
               :class="selected === p.key ? 'bg-brand-500 text-white' : 'bg-white/10 text-brand-200'"
             >
-              <UIcon :name="p.icon" class="size-6" aria-hidden="true" />
+              <UIcon :name="p.icon" class="size-5 md:size-6" aria-hidden="true" />
             </span>
             <span class="flex-1">{{ p.label }}</span>
             <UIcon
@@ -123,17 +126,17 @@ const current = computed(() => profiles.find((p) => p.key === selected.value))
             leave-active-class="transition duration-200"
             leave-to-class="opacity-0 -translate-y-2"
           >
-            <div :key="current.key" class="relative overflow-hidden rounded-[2rem] bg-brand-500 text-white p-7 md:p-9">
+            <div :key="current.key" class="relative overflow-hidden rounded-[2rem] bg-brand-500 text-white p-6 md:p-9">
               <p class="relative text-sm font-semibold text-white/85">On vous conseille</p>
-              <h3 class="relative mt-5 font-display text-4xl md:text-5xl tracking-[-0.03em] leading-[1]">
+              <h3 class="relative mt-3 md:mt-5 font-display text-3xl md:text-5xl tracking-[-0.03em] leading-[1]">
                 {{ current.formula }}
               </h3>
-              <p class="relative mt-4 text-lg leading-relaxed text-white/85 max-w-md">{{ current.pitch }}</p>
+              <p class="relative mt-3 md:mt-4 md:text-lg leading-relaxed text-white/85 max-w-md">{{ current.pitch }}</p>
 
-              <div class="relative mt-6 pt-5 border-t-2 border-dashed border-white/30 flex flex-wrap items-end justify-between gap-5">
+              <div class="relative mt-5 md:mt-6 pt-4 md:pt-5 border-t-2 border-dashed border-white/30 flex flex-wrap items-end justify-between gap-5">
                 <div>
                   <div class="text-sm font-semibold text-white/70">À partir de</div>
-                  <div class="font-display text-5xl tracking-[-0.03em] leading-none mt-1">{{ current.price }}</div>
+                  <div class="font-display text-4xl md:text-5xl tracking-[-0.03em] leading-none mt-1">{{ current.price }}</div>
                   <div class="mt-2 text-sm font-medium text-white/75">{{ current.priceNote }}</div>
                 </div>
                 <button
