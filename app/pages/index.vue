@@ -3,18 +3,17 @@ const SITE_URL = 'https://clubhippiquedecolomiers.fr/'
 const SITE_NAME = 'Club Hippique de Colomiers'
 const LOGO_URL = 'https://res.cloudinary.com/augalo/image/upload/v1754221336/chc/chc-final-removebg-preview_bqtqnj.png'
 
-const HERO_BASE = 'https://images.unsplash.com/photo-1751087534740-673422f93589?q=75&auto=format&fit=crop'
 const HERO_WIDTHS = [800, 1200, 1600, 2400]
 const HERO_IMAGE = {
-  src: `${HERO_BASE}&w=1600`,
-  srcset: HERO_WIDTHS.map((w) => `${HERO_BASE}&w=${w} ${w}w`).join(', '),
+  src: '/images/accueil-cheval-1600.webp',
+  srcset: HERO_WIDTHS.map((w) => `/images/accueil-cheval-${w}.webp ${w}w`).join(', '),
   // Portrait : la photo couvre toute la hauteur, donc bien plus large que l'écran
   sizes: '(max-width: 767px) 160vh, 78vw',
-  alt: 'Poney gris pommelé à la crinière sombre dans un pré'
+  alt: 'Cheval gris pommelé dans la carrière au soleil couchant'
 }
-const OG_IMAGE = `${HERO_BASE}&w=1200&h=630&crop=entropy`
+const OG_IMAGE = `${SITE_URL}images/accueil-cheval-og.jpg`
 
-const TITLE = 'Club Hippique de Colomiers · Centre équestre près de Toulouse'
+const TITLE = 'Club Hippique de Colomiers, centre équestre près de Toulouse'
 const DESCRIPTION = 'Centre équestre à Colomiers (31), à 15 min de Toulouse : poney club dès 4 ans, cours particuliers, stages vacances et pension chevaux. Encadrement diplômé.'
 
 const toPrice = (price) => price.replace(/[^\d]/g, '')
@@ -83,10 +82,12 @@ const jsonLd = {
           name: section.title,
           itemListElement: section.tarifs.flatMap((tarif) => tarif.items.map((item) => ({
             '@type': 'Offer',
-            name: `${tarif.title} · ${item.label}`,
+            name: `${tarif.title}, ${item.label}`,
             price: toPrice(item.price),
             priceCurrency: 'EUR',
-            ...(item.unit ? { description: `Prix ${item.unit.replace('/ ', 'par ')}` } : {})
+            ...(item.unit || tarif.note
+              ? { description: [item.unit && `Prix ${item.unit.replace('/ ', 'par ')}`, tarif.note].filter(Boolean).join('. ') }
+              : {})
           })))
         }))
       }
@@ -128,7 +129,6 @@ useSeoMeta({
 useHead({
   link: [
     { rel: 'canonical', href: SITE_URL },
-    { rel: 'preconnect', href: 'https://images.unsplash.com' },
     { rel: 'preload', as: 'image', href: HERO_IMAGE.src, imagesrcset: HERO_IMAGE.srcset, imagesizes: HERO_IMAGE.sizes, fetchpriority: 'high' }
   ],
   script: [

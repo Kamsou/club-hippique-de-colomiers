@@ -52,6 +52,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+@layer base {
+  .font-display {
+    font-weight: 700;
+  }
+}
+
 ::selection {
   background: var(--color-brand-500);
   color: white;

@@ -75,7 +75,7 @@ useHead({
               <dd>FR47 931 171 623</dd>
 
               <dt class="font-medium text-gray-900">Code APE</dt>
-              <dd>85.51Z · Enseignement de disciplines sportives et d'activités de loisirs</dd>
+              <dd>85.51Z : Enseignement de disciplines sportives et d'activités de loisirs</dd>
 
               <dt class="font-medium text-gray-900">Directeur de la publication</dt>
               <dd>Maxime Coutens-Diallo, gérant</dd>
@@ -83,7 +83,7 @@ useHead({
               <dt class="font-medium text-gray-900">Contact</dt>
               <dd>
                 <a href="mailto:clubhippiquecolomiers@gmail.com" class="text-primary hover:underline">clubhippiquecolomiers@gmail.com</a>
-                · <a href="tel:0684809703" class="text-primary hover:underline">06 84 80 97 03</a>
+                <a href="tel:0684809703" class="ml-3 text-primary hover:underline">06 84 80 97 03</a>
               </dd>
             </dl>
           </section>

@@ -10,7 +10,7 @@ const profiles = [
     formula: 'Petits Jockeys',
     pitch: 'Une première approche tout en douceur : jeux, soins aux poneys et premiers pas en selle.',
     price: '15 €',
-    priceNote: 'la séance · 500 € l\'année',
+    priceNote: 'la séance, 500 € l\'année',
     subject: 'Cours',
     tab: 'cours'
   },
@@ -21,7 +21,7 @@ const profiles = [
     formula: 'Poney Club',
     pitch: 'Des cours collectifs les mercredis et samedis pour progresser, galop après galop, avec les copains.',
     price: '220 €',
-    priceNote: 'le trimestre · 1 cours / semaine',
+    priceNote: 'le trimestre, 1 cours / semaine',
     subject: 'Cours',
     tab: 'cours'
   },
@@ -32,7 +32,7 @@ const profiles = [
     formula: 'Cours particuliers',
     pitch: 'Un moniteur rien que pour vous, un programme calé sur vos objectifs, du plat à l\'obstacle.',
     price: '40 €',
-    priceNote: 'la séance · 350 € la carte de 10',
+    priceNote: 'la séance, 350 € la carte de 10',
     subject: 'Cours',
     tab: 'cours'
   },
@@ -43,7 +43,7 @@ const profiles = [
     formula: 'Pension et cours',
     pitch: 'Box et paddock, soins et alimentation inclus, et un encadrement pour le faire progresser.',
     price: '450 €',
-    priceNote: 'par mois en box + paddock · cours dès 20 €',
+    priceNote: 'par mois en box + paddock, cours dès 20 €',
     subject: 'Pension',
     tab: 'pensions'
   },
@@ -54,7 +54,7 @@ const profiles = [
     formula: 'Stages vacances',
     pitch: 'À la demi-journée, à la journée ou à la semaine, avec ou sans adhésion au club.',
     price: '35 €',
-    priceNote: 'la demi-journée pour les adhérents · 40 € sinon',
+    priceNote: 'la demi-journée pour les adhérents, 40 € sinon',
     subject: 'Stages',
     tab: 'stages'
   }
@@ -83,11 +83,8 @@ const current = computed(() => profiles.find((p) => p.key === selected.value))
       <h2 v-reveal="80" class="font-display text-4xl md:text-5xl tracking-[-0.03em] leading-[1.02]">
         Quelle formule pour <span class="text-brand-300">vous</span>&nbsp;?
       </h2>
-      <p v-reveal="100" class="mt-4 max-w-xl text-white/70">
-        Choisissez votre situation, on vous indique la formule adaptée et son prix.
-      </p>
 
-      <div class="mt-8 md:mt-12 grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-16 items-start">
+      <div class="mt-8 md:mt-14 grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-8 lg:gap-16 items-start">
         <!-- Choix du profil -->
         <div v-reveal="120" class="flex flex-col gap-2" role="radiogroup" aria-label="Votre profil">
           <button
@@ -127,8 +124,7 @@ const current = computed(() => profiles.find((p) => p.key === selected.value))
             leave-to-class="opacity-0 -translate-y-2"
           >
             <div :key="current.key" class="relative overflow-hidden rounded-[2rem] bg-brand-500 text-white p-6 md:p-9">
-              <p class="relative text-sm font-semibold text-white/85">On vous conseille</p>
-              <h3 class="relative mt-3 md:mt-5 font-display text-3xl md:text-5xl tracking-[-0.03em] leading-[1]">
+              <h3 class="relative font-display text-3xl md:text-5xl tracking-[-0.03em] leading-[1]">
                 {{ current.formula }}
               </h3>
               <p class="relative mt-3 md:mt-4 md:text-lg leading-relaxed text-white/85 max-w-md">{{ current.pitch }}</p>

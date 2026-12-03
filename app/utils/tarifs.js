@@ -9,10 +9,11 @@ export const tarifSections = [
       {
         title: 'Cours Poney Club',
         items: [
-          { label: 'Trimestre (1 cours/sem.)', price: '220 €' },
-          { label: 'Année (1 cours/sem.)', price: '660 €' },
-          { label: 'Année (2 cours/sem.)', price: '1250 €' }
+          { label: 'Trimestre', price: '220 €' },
+          { label: 'Année', price: '660 €' },
+          { label: 'Année, 2 cours/sem.', price: '1250 €' }
         ],
+        note: '1 cours par semaine, sauf mention contraire',
         tag: 'Enfants'
       },
       {

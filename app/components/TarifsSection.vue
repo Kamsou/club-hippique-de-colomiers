@@ -17,7 +17,7 @@ const selectTab = async (key) => {
       <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8 md:mb-12">
         <div>
           <h2 v-reveal="80" class="font-display text-4xl md:text-5xl tracking-[-0.03em] leading-[1.02] text-ink-900">
-            Tarifs <span class="text-brand-500">{{ TARIF_SEASON }}</span>
+            Tarifs <span class="whitespace-nowrap text-brand-500">{{ TARIF_SEASON }}</span>
           </h2>
         </div>
 
@@ -71,14 +71,8 @@ const selectTab = async (key) => {
             :key="tarif.title"
             class="group relative flex w-[85%] shrink-0 snap-start flex-col rounded-[1.75rem] bg-white p-6 md:p-7 md:w-auto ring-1 ring-ink-900/5 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(6,20,27,0.35)]"
           >
-            <!-- Hauteur réservée pour l'étiquette, seulement si une carte de l'onglet en a une :
-                 les titres restent alignés d'une carte à l'autre -->
-            <div v-if="section.tarifs.some((t) => t.tag)" class="mb-4 flex h-6 items-start">
-              <span v-if="tarif.tag" class="rounded-full bg-prairie-100 text-prairie-600 px-3 py-1 text-xs font-semibold">
-                {{ tarif.tag }}
-              </span>
-            </div>
             <h3 class="font-display text-2xl tracking-[-0.02em] leading-none text-ink-900">{{ tarif.title }}</h3>
+            <p v-if="section.tarifs.some((t) => t.tag)" class="mt-2 h-5 text-sm font-semibold text-prairie-600">{{ tarif.tag }}</p>
 
             <dl class="mt-4 flex-1">
               <div

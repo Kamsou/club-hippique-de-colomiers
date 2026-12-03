@@ -12,13 +12,13 @@ const toggle = (i) => {
 
 <template>
   <section id="faq" class="px-5 md:px-10 pt-16 md:pt-28 pb-24 md:pb-36">
-    <!-- Ordinateur : titre et aide à gauche, questions à droite. Mobile : titre, questions, puis aide -->
-    <div class="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] lg:grid-rows-[auto_1fr] gap-x-16 gap-y-8 lg:gap-y-5">
-      <h2 v-reveal="80" class="font-display text-4xl md:text-5xl tracking-[-0.03em] leading-[1.02] text-ink-900 lg:col-start-1 lg:row-start-1">
+    <!-- Ordinateur : titre à gauche, questions à droite. Mobile : titre puis questions -->
+    <div class="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-x-16 gap-y-8">
+      <h2 v-reveal="80" class="font-display text-4xl md:text-5xl tracking-[-0.03em] leading-[1.02] text-ink-900">
         Questions <span class="text-brand-500">fréquentes</span>
       </h2>
 
-      <div v-reveal="150" class="flex flex-col gap-2 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+      <div v-reveal="150" class="flex flex-col gap-2">
         <div
           v-for="(item, i) in faqItems"
           :id="`faq-item-${i}`"
@@ -56,28 +56,6 @@ const toggle = (i) => {
               {{ item.a }}
             </p>
           </div>
-        </div>
-      </div>
-
-      <div class="lg:col-start-1 lg:row-start-2 lg:self-start">
-        <p v-reveal="120" class="text-ink-900/65 max-w-sm">
-          Pas trouvé votre réponse&nbsp;? On vous répond avec plaisir.
-        </p>
-        <div v-reveal="140" class="mt-5 lg:mt-8 flex flex-wrap gap-3">
-          <a
-            href="tel:0684809703"
-            class="inline-flex items-center gap-2 rounded-full bg-brand-500 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-600"
-          >
-            <UIcon name="i-ph-phone-duotone" class="size-5" />
-            06 84 80 97 03
-          </a>
-          <a
-            href="#contact"
-            class="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-ink-900 ring-1 ring-ink-900/15 transition-colors hover:bg-ink-900/5"
-            @click="scrollToSection('contact', $event)"
-          >
-            Écrire un message
-          </a>
         </div>
       </div>
     </div>

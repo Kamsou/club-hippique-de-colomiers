@@ -4,12 +4,6 @@ const props = defineProps({
 })
 
 const status = useOpenStatus()
-
-// Repères pratiques en bas du hero, sur grand écran uniquement
-const facts = [
-  { label: 'Horaires', value: HOURS_LABEL },
-  { label: 'Adresse', value: 'Chemin de Saint Jean, Colomiers', href: MAPS_URL }
-]
 const parallax = ref(0)
 
 const onScroll = () => {
@@ -17,39 +11,31 @@ const onScroll = () => {
   if (window.innerWidth >= 768 && window.scrollY < window.innerHeight) parallax.value = window.scrollY
 }
 
-// Le point bleu est calé sur le i de Syne : on ne l'affiche qu'une fois la police chargée,
-// sinon il tomberait à côté du i de la police de secours
-const fontReady = ref(false)
-
 onMounted(() => {
   window.addEventListener('scroll', onScroll, { passive: true })
-  document.fonts.load('400 1em Syne')
-    .then(() => { fontReady.value = document.fonts.check('400 1em Syne') })
-    .catch(() => {})
 })
 onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <template>
   <!-- Mobile : photo en haut, texte dessous. Ordinateur : texte posé à gauche de la photo -->
-  <!-- Ordinateur : le hero dépasse l'écran de 5rem, la courbe de la section suivante reste sous la ligne de flottaison -->
-  <section id="top" class="relative flex flex-col overflow-hidden bg-ink-950 text-white md:block md:h-[calc(100svh+5rem)] md:min-h-[calc(640px+5rem)]">
-    <!-- Photo retournée : le poney se place à droite et regarde vers le titre -->
+  <!-- Ordinateur : le hero tient dans l'écran, la courbe de la section suivante dépasse en bas pour inviter à défiler -->
+  <section id="top" class="relative flex flex-col overflow-hidden bg-ink-950 text-white md:block md:h-svh md:min-h-[640px]">
     <div
       class="relative h-[50svh] min-h-[320px] overflow-hidden will-change-transform md:overflow-visible md:absolute md:inset-0 md:bottom-20 md:left-[22%] md:h-auto md:min-h-0 md:[mask-image:linear-gradient(to_right,transparent,black_40%)]"
       :style="{ transform: `translate3d(0, ${parallax * 0.35}px, 0)` }"
     >
-      <div class="absolute inset-0 -scale-x-100">
+      <div class="absolute inset-0">
         <img
           :src="props.image.src"
           :srcset="props.image.srcset"
           :sizes="props.image.sizes"
           :alt="props.image.alt"
           width="2400"
-          height="1600"
+          height="1610"
           fetchpriority="high"
           decoding="async"
-          class="absolute inset-0 size-full object-cover object-[72%_15%] md:object-[50%_12%] hero-zoom"
+          class="absolute inset-0 size-full object-cover object-[78%_30%] md:object-[60%_30%] hero-zoom"
         >
       </div>
       <!-- Mobile : haut assombri pour le logo, bas fondu dans le bleu nuit -->
@@ -77,13 +63,13 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
           </ClientOnly>
 
           <!-- Titre en bloc justifié : « Club Hippique de » est dimensionné pour faire
-               exactement la largeur de « Colomiers » (rapport mesuré sur Syne : 0,577) -->
+               exactement la largeur de « Colomiers » (rapport mesuré sur Syne en gras : 0,581) -->
           <h1 class="hero-title w-fit font-display leading-none">
             <span class="hero-in [animation-delay:250ms] block hero-title-prefix text-brand-200">
               Club Hippique de
             </span>
             <span class="hero-in [animation-delay:400ms] block hero-title-main">
-              Colom<span class="relative">i<span class="hero-dot" :class="{ 'is-ready': fontReady }" aria-hidden="true" /></span>ers
+              Colomiers
             </span>
           </h1>
 
@@ -93,68 +79,40 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
               à cheval du premier galop aux concours.
             </p>
 
-            <div class="hero-in [animation-delay:750ms] flex flex-col gap-3">
-              <div class="flex items-center gap-3">
-                <button
-                  type="button"
-                  class="group inline-flex items-center gap-3 rounded-full bg-brand-500 pl-6 pr-2 py-2 text-sm font-bold text-white transition-colors duration-300 hover:bg-brand-400 cursor-pointer"
-                  @click="scrollToSection('formule', $event)"
-                >
-                  Trouver ma formule
-                  <span class="size-9 rounded-full bg-white text-brand-600 flex items-center justify-center transition-transform duration-500 group-hover:rotate-[-45deg]">
-                    <UIcon name="i-ph-arrow-right-bold" class="size-4" />
-                  </span>
-                </button>
-                <!-- Mobile : simple bouton rond à côté du principal -->
-                <a
-                  href="tel:0684809703"
-                  aria-label="Appeler le club"
-                  class="inline-flex size-[52px] items-center justify-center gap-2 rounded-full text-sm font-semibold ring-1 ring-white/30 hover:bg-white/10 transition-colors md:size-auto md:px-6 md:py-4"
-                >
-                  <UIcon name="i-ph-phone-duotone" class="size-5" />
-                  <span class="hidden md:inline">Appeler le club</span>
-                </a>
-              </div>
-              <p class="text-sm text-white/60">Une seule question pour trouver le cours adapté.</p>
+            <div class="hero-in [animation-delay:750ms] flex items-center gap-3">
+              <button
+                type="button"
+                class="group inline-flex items-center gap-3 rounded-full bg-brand-500 pl-6 pr-2 py-2 text-sm font-bold text-white transition-colors duration-300 hover:bg-brand-400 cursor-pointer"
+                @click="scrollToSection('formule', $event)"
+              >
+                Trouver ma formule
+                <span class="size-9 rounded-full bg-white text-brand-600 flex items-center justify-center transition-transform duration-500 group-hover:rotate-[-45deg]">
+                  <UIcon name="i-ph-arrow-right-bold" class="size-4" />
+                </span>
+              </button>
+              <!-- Mobile : simple bouton rond à côté du principal -->
+              <a
+                href="tel:0684809703"
+                aria-label="Appeler le club"
+                class="inline-flex size-[52px] items-center justify-center gap-2 rounded-full text-sm font-semibold ring-1 ring-white/30 hover:bg-white/10 transition-colors md:size-auto md:px-6 md:py-4"
+              >
+                <UIcon name="i-ph-phone-duotone" class="size-5" />
+                <span class="hidden md:inline">Appeler le club</span>
+              </a>
             </div>
           </div>
         </div>
-
-        <div class="hero-in [animation-delay:900ms] hidden md:flex items-center gap-10 border-t border-white/15 pt-5">
-          <!-- Repères masqués sur les écrans trop bas pour ne pas écraser le titre -->
-          <ul class="hero-facts flex-1 grid-cols-2 gap-8">
-            <li v-for="fact in facts" :key="fact.label">
-              <component
-                :is="fact.href ? 'a' : 'div'"
-                :href="fact.href"
-                :target="fact.href ? '_blank' : undefined"
-                :rel="fact.href ? 'noopener noreferrer' : undefined"
-                class="group flex"
-              >
-                <span class="flex flex-col gap-0.5">
-                  <span class="text-xs text-white/50">{{ fact.label }}</span>
-                  <span
-                    class="text-sm font-semibold text-white/90"
-                    :class="fact.href && 'underline decoration-white/30 underline-offset-4 transition-colors group-hover:decoration-white'"
-                  >{{ fact.value }}</span>
-                </span>
-              </component>
-            </li>
-          </ul>
-
-          <button
-            type="button"
-            class="group ml-auto inline-flex shrink-0 items-center gap-3 text-sm font-semibold text-white/90 transition-colors hover:text-white cursor-pointer"
-            @click="scrollToSection('presentation', $event)"
-          >
-            Découvrir le club
-            <span class="flex size-11 items-center justify-center rounded-full ring-1 ring-white/30 transition-colors group-hover:bg-white group-hover:text-ink-950">
-              <UIcon name="i-ph-arrow-down-bold" class="size-4 scroll-cue" />
-            </span>
-          </button>
-        </div>
       </div>
     </div>
+
+    <button
+      type="button"
+      aria-label="Découvrir le club"
+      class="hero-scroll hero-in [animation-delay:900ms] absolute left-1/2 bottom-[7rem] z-10 -translate-x-1/2 size-12 items-center justify-center rounded-full text-white/80 ring-1 ring-white/25 transition-colors hover:bg-white hover:text-ink-950 cursor-pointer"
+      @click="scrollToSection('presentation', $event)"
+    >
+      <UIcon name="i-ph-arrow-down-bold" class="size-4 scroll-cue" />
+    </button>
 
   </section>
 </template>
@@ -199,48 +157,31 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 
 .hero-title-prefix {
-  font-size: calc(var(--title) * 0.577);
-  letter-spacing: -0.02em;
+  font-size: calc(var(--title) * 0.581);
+  letter-spacing: -0.025em;
   margin-left: -0.04em;
   margin-bottom: calc(var(--title) * 0.08);
 }
 
 .hero-title-main {
   font-size: var(--title);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   line-height: 0.9;
   margin-left: -0.04em;
 }
 
-/* Le point du i devient un rond bleu qui tombe en place, comme un petit galop */
-.hero-dot {
-  /* Centré sur le point carré du i de Syne (mesuré : 0,11em du bord, 0,27em du haut, 0,105em de côté)
-     et assez grand pour le recouvrir entièrement */
-  position: absolute;
-  left: 0.11em;
-  top: 0.27em;
-  width: 0.17em;
-  height: 0.17em;
-  border-radius: 9999px;
-  background: var(--color-brand-400);
-  translate: -50% -50%;
-  opacity: 0;
-}
-
-.hero-dot.is-ready {
-  animation: hero-dot 1s cubic-bezier(0.3, 0, 0.3, 1) 1.1s forwards;
-}
-
-@keyframes hero-dot {
-  0% { opacity: 0; transform: translateY(-1.2em); }
-  45% { opacity: 1; transform: none; }
-  65% { transform: translateY(-0.18em); }
-  82% { transform: none; }
-  91% { transform: translateY(-0.05em); }
-  100% { opacity: 1; transform: none; }
-}
-
 /* Flèche qui invite à faire défiler */
+.hero-scroll {
+  display: none;
+}
+
+/* Seulement si l'écran est assez large et haut pour qu'elle ne chevauche pas les boutons */
+@media (min-width: 1024px) and (min-height: 760px) {
+  .hero-scroll {
+    display: flex;
+  }
+}
+
 @keyframes scroll-cue {
   0%, 100% { transform: translateY(-2px); }
   50% { transform: translateY(3px); }
@@ -250,34 +191,10 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   animation: scroll-cue 1.8s ease-in-out infinite;
 }
 
-/* Repères affichés seulement sur un écran assez large et assez haut */
-.hero-facts {
-  display: none;
-}
-
-@media (min-width: 768px) and (min-height: 720px) {
-  .hero-facts {
-    display: grid;
-  }
-}
-
-/* Assez de place : chaque repère tient sur une ligne */
-@media (min-width: 1280px) and (min-height: 720px) {
-  .hero-facts {
-    display: flex;
-    gap: 3rem;
-  }
-
-  .hero-facts li {
-    white-space: nowrap;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-in,
   .hero-zoom,
-  .scroll-cue,
-  .hero-dot {
+  .scroll-cue {
     animation: none;
     opacity: 1;
   }
