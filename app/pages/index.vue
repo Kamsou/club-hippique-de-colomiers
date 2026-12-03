@@ -7,8 +7,8 @@ const HERO_WIDTHS = [800, 1200, 1600, 2400]
 const HERO_IMAGE = {
   src: '/images/accueil-cheval-1600.webp',
   srcset: HERO_WIDTHS.map((w) => `/images/accueil-cheval-${w}.webp ${w}w`).join(', '),
-  // Portrait : la photo couvre toute la hauteur, donc bien plus large que l'écran
-  sizes: '(max-width: 767px) 160vh, 78vw',
+  // Mobile : la photo en 3:2 couvre un bloc de 50svh, sa largeur dépend du sens de l'écran
+  sizes: '(max-width: 767px) max(100vw, 90vh), 78vw',
   alt: 'Cheval gris pommelé dans la carrière au soleil couchant'
 }
 const OG_IMAGE = `${SITE_URL}images/accueil-cheval-og.jpg`

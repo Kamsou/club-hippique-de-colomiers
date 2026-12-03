@@ -58,6 +58,9 @@ onUnmounted(() => {
           provider="cloudinary"
           src="v1754221336/chc/chc-final-removebg-preview_bqtqnj.png"
           alt="Logo Club Hippique de Colomiers"
+          width="96"
+          height="96"
+          densities="x1 x2"
           class="w-auto transition-all duration-500"
           :class="scrolled && !menuOpen ? 'h-14 md:h-16' : 'h-20 md:h-24 brightness-0 invert'"
         />

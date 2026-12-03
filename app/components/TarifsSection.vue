@@ -92,7 +92,7 @@ const selectTab = async (key) => {
               </div>
             </dl>
 
-            <p v-if="tarif.note" class="mt-4 text-sm text-ink-900/60">{{ tarif.note }}</p>
+            <p v-if="tarif.note" class="mt-4 text-sm text-ink-900/70">{{ tarif.note }}</p>
           </article>
         </div>
       </Transition>

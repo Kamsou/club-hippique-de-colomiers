@@ -22,6 +22,9 @@ useHead({
             provider="cloudinary"
             src="v1754221336/chc/chc-final-removebg-preview_bqtqnj.png"
             alt="Logo Club Hippique de Colomiers"
+            width="44"
+            height="44"
+            densities="x1 x2"
             class="h-11 w-auto"
           />
         </NuxtLink>

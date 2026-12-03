@@ -22,6 +22,9 @@ const links = [
             provider="cloudinary"
             src="v1754221336/chc/chc-final-removebg-preview_bqtqnj.png"
             alt="Logo Club Hippique de Colomiers"
+            width="96"
+            height="96"
+            densities="x1 x2"
             class="h-16 md:h-24 w-auto"
             loading="lazy"
           />
@@ -51,7 +54,7 @@ const links = [
         <!-- Espace cavalier -->
         <div class="rounded-[1.75rem] bg-brand-500 text-white p-7 self-start">
           <h2 class="font-display text-2xl leading-tight">Déjà cavalier au club&nbsp;?</h2>
-          <p class="mt-2 text-sm text-white/80">Retrouvez votre compte cavalier en ligne.</p>
+          <p class="mt-2 text-sm">Retrouvez votre compte cavalier en ligne.</p>
           <a
             :href="KAVALOG_URL"
             target="_blank"
@@ -66,7 +69,7 @@ const links = [
         </div>
       </div>
 
-      <div class="mt-10 md:mt-14 pt-6 border-t border-ink-900/10 flex flex-col md:flex-row md:items-center md:justify-between gap-1 md:gap-3 text-sm text-ink-900/55">
+      <div class="mt-10 md:mt-14 pt-6 border-t border-ink-900/10 flex flex-col md:flex-row md:items-center md:justify-between gap-1 md:gap-3 text-sm text-ink-900/70">
         <p>&copy; {{ currentYear }} Club Hippique de Colomiers</p>
         <div class="flex flex-wrap items-center gap-x-6">
           <a href="tel:0684809703" class="py-2 hover:text-brand-600 transition-colors">06 84 80 97 03</a>
