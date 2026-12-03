@@ -41,9 +41,6 @@ useHead({
     <!-- Content -->
     <main class="flex-grow">
       <div class="max-w-3xl mx-auto px-6 py-14 md:py-20">
-        <div class="mb-4">
-          <span class="text-primary tracking-[0.12em] text-xs font-medium">Informations légales</span>
-        </div>
         <h1 class="font-display text-4xl md:text-5xl text-gray-900 tracking-tight mb-12">
           Mentions légales
         </h1>
