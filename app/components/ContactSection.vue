@@ -70,7 +70,7 @@ const labelClass = 'pointer-events-none absolute left-4 top-2 text-xs font-semib
             </template>
             <div v-else-if="info.key === 'address'" class="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-6">
               <div class="shrink-0">
-                <p class="text-white/85 leading-relaxed">Chemin de Saint Jean<br>31770 Colomiers</p>
+                <p class="text-white/85 leading-relaxed">Chemin Saint-Jean<br>31770 Colomiers</p>
                 <a :href="MAPS_URL" target="_blank" rel="noopener noreferrer" class="group mt-1 py-2 -mb-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-300 hover:text-white">
                   Itinéraire
                   <UIcon name="i-ph-arrow-up-right-bold" class="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

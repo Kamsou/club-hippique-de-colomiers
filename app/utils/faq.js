@@ -22,6 +22,6 @@ export const faqItems = [
   },
   {
     q: 'Où se trouve le Club Hippique de Colomiers ?',
-    a: 'Chemin de Saint Jean, 31770 Colomiers, à 15 minutes de Toulouse. Le club est ouvert du lundi au samedi de 9h à 19h.'
+    a: 'Chemin Saint-Jean, 31770 Colomiers, à 15 minutes de Toulouse. Le club est ouvert du lundi au samedi de 9h à 19h.'
   }
 ]

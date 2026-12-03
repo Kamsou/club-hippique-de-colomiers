@@ -44,7 +44,7 @@ const jsonLd = {
       paymentAccepted: 'Cash, Credit Card, Check',
       address: {
         '@type': 'PostalAddress',
-        streetAddress: 'Chemin de Saint Jean',
+        streetAddress: 'Chemin Saint-Jean',
         addressLocality: 'Colomiers',
         postalCode: '31770',
         addressRegion: 'Occitanie',
